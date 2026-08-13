@@ -1,0 +1,105 @@
+<<<--- DATA DEFINITION LANGUAGE (DDL)--->>>
+
+
+CREATE DATABASE cabaltea_jenny;
+
+USE cabaltea_jenny;
+
+CREATE TABLE login_authentication(
+	username VARCHAR(50) PRIMARY KEY,
+	password VARCHAR(50)
+);
+
+CREATE TABLE Department (
+    dept_ID INT PRIMARY KEY,
+    dept_Name VARCHAR(50),
+    Location VARCHAR(100)
+);
+
+CREATE TABLE Employee (
+    Emp_ID VARCHAR(10) PRIMARY KEY,
+    Name VARCHAR(50) NOT NULL,
+    Job_Title VARCHAR(50),
+    dept_ID VARCHAR(50)
+);
+
+CREATE TABLE Attendance (
+    Attendance_ID VARCHAR(10) PRIMARY KEY,
+    Emp_ID VARCHAR(10),
+    Time_In TIME,
+    Time_Out TIME
+);
+
+CREATE TABLE Payroll (
+    Payroll_ID VARCHAR(10) PRIMARY KEY,
+    Emp_ID VARCHAR(10),
+    Pay_Month VARCHAR(20),
+    Salary DECIMAL(10,2),
+    Net_Pay DECIMAL(10,2)
+);
+
+CREATE TABLE Leave_Request (
+    Leave_ID VARCHAR(10) PRIMARY KEY,
+    Emp_ID VARCHAR(10),
+    Leave_Type VARCHAR(50),
+    Start_Date DATE,
+    End_Date DATE,
+    Status VARCHAR(20)
+);
+
+
+
+ALTER TABLE Leave_Request ADD Approval_Status VARCHAR(50);
+
+ALTER TABLE Leave_Request
+MODIFY Status VARCHAR(50);
+
+TRUNCATE Leave_Request;
+
+DROP DATABASE cabaltea_jenny;
+
+
+
+<<<--- DATA MANIPULATION LANGUAGE (DML) --->>>
+
+
+INSERT INTO Department (dept_ID, dept_Name, Location)
+VALUES
+(101, 'HR', '1st Floor, Main Office'),
+(102, 'Sales Marketing', '2nd Floor, Pili Market'),
+(103, 'Finance', '3rd Floor, West Branch');
+
+INSERT INTO Employee (Emp_ID, Name, Job_Title, dept_ID)
+VALUES
+('E001', 'Anna', 'HR Manager', 101),
+('E002', 'Flora', 'Sales Marketing', 102),
+('E003', 'Maria', 'Financial Officer', 103);
+
+INSERT INTO Attendance
+(Attendance_ID, Emp_ID, Time_In, Time_Out)
+VALUES
+('A001', 'E001', '07:10:00', '17:00:00'),
+('A002', 'E002', '07:20:00', '17:10:00'),
+('A003', 'E003', '07:30:00', '17:30:00');
+
+INSERT INTO Payroll
+(Payroll_ID, Emp_ID, Pay_Month, Salary, Net_Pay)
+VALUES
+('P001', 'E001', '26-Jul', 28000.00, 23500.00),
+('P002', 'E002', '26-Jul', 18000.00, 15800.00),
+('P003', 'E003', '26-Jul', 15000.00, 12900.00);
+
+INSERT INTO Leave_Request
+(Leave_ID, Emp_ID, Leave_Type, Start_Date, End_Date, Status)
+VALUES
+('L001', 'E001', 'Sick Leave', '2026-07-07', '2026-07-10', 'Approved'),
+('L002', 'E002', 'Vacation Leave', '2026-07-30', '2026-08-02', 'Rejected'),
+('L003', 'E003', 'Check Up Leave', '2026-07-25', '2026-07-30', 'Approved');
+
+SELECT * Leave_Request
+WHERE Leave_Type = 'Vacation';
+
+UPDATE Payroll SET Net_Pay = '24000.00'
+WHERE PaymentID = 'P001';
+
+DELETE FROM Payroll_ID= 'P001';
